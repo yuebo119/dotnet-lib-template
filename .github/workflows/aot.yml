@@ -39,7 +39,9 @@ jobs:
       - name: 运行产物
         shell: bash
         run: |
+          # macOS 的产物同名二进制也在 .dSYM/Contents/Resources/DWARF 下，必须排除（实测 Permission denied）
           BIN=$(find aot/TemplateProject.AotProbe/bin/Release -type f \
-            \( -name 'TemplateProject.AotProbe' -o -name 'TemplateProject.AotProbe.exe' \) | head -1)
+            \( -name 'TemplateProject.AotProbe' -o -name 'TemplateProject.AotProbe.exe' \) \
+            -not -path '*.dSYM*' | head -1)
           test -n "$BIN" || { echo "未找到 AOT 产物"; exit 1; }
           "$BIN"
