@@ -1,0 +1,64 @@
+<Project>
+  <!-- 全项目统一配置。__PROJECT__ 占位符由 new-project.mjs 替换为项目名。 -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- 严格编译：警告即错误，全量分析器 -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-all</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <!-- AOT／裁剪：库项目必须全程可 AOT，由 CI 平台矩阵验证 -->
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+
+    <!-- NuGet 元数据 -->
+    <Authors>yuebo119</Authors>
+    <Copyright>© 2026 yuebo119</Copyright>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Version>0.1.0</Version>
+    <PackageProjectUrl>https://github.com/yuebo119/__PROJECT__</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/yuebo119/__PROJECT__.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReleaseNotes>https://github.com/yuebo119/__PROJECT__/blob/main/CHANGELOG.md</PackageReleaseNotes>
+
+    <!-- SourceLink：包页显示源码链接，F12 可步入 -->
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+
+    <!-- 包校验：首次发布后把基线版本设为上一个已发布版本再启用（无基线包时 ApiCompat 会失败）。
+    <EnablePackageValidation Condition="$(MSBuildProjectDirectory.Replace('\','/').Contains('/src/'))">true</EnablePackageValidation>
+    <PackageValidationBaselineVersion>0.1.0</PackageValidationBaselineVersion>
+    -->
+  </PropertyGroup>
+
+  <!-- 测试项目覆盖：不打包、不要求 AOT、不强制 XML 文档 -->
+  <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+    <IsAotCompatible>false</IsAotCompatible>
+    <IsTrimmable>false</IsTrimmable>
+    <IsPackable>false</IsPackable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <ContinuousIntegrationBuild>false</ContinuousIntegrationBuild>
+    <NoWarn>$(NoWarn);CA2007;CA1062;CA1031;CS1591</NoWarn>
+  </PropertyGroup>
+
+  <!-- 基准项目覆盖 -->
+  <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Benchmarks'))">
+    <IsAotCompatible>false</IsAotCompatible>
+    <IsTrimmable>false</IsTrimmable>
+    <IsPackable>false</IsPackable>
+    <Optimize>true</Optimize>
+    <NoWarn>$(NoWarn);CA2007;CA1724;CA1822;IDE1006;IDE0060;CS1591</NoWarn>
+  </PropertyGroup>
+
+  <!-- 可打包项目把 README 放进包 -->
+  <ItemGroup Condition="!$(MSBuildProjectName.EndsWith('.Tests')) and !$(MSBuildProjectName.EndsWith('.Benchmarks'))">
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="README.md" Visible="false" />
+  </ItemGroup>
+</Project>

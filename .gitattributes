@@ -1,0 +1,6 @@
+# 统一换行与文本处理；GitHub 语言统计与 diff 行为
+* text=auto eol=lf
+*.cs text diff=csharp
+*.slnx text
+*.props text
+*.targets text

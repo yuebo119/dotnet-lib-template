@@ -1,0 +1,17 @@
+<Project>
+  <!-- 中央包管理（CPM）：所有包版本在此统一维护，项目文件不写版本号。 -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.100" />
+  </ItemGroup>
+
+  <!-- 测试 -->
+  <ItemGroup>
+    <PackageVersion Include="TUnit" Version="1.90.6" />
+    <PackageVersion Include="TUnit.Assertions" Version="1.90.6" />
+  </ItemGroup>
+</Project>

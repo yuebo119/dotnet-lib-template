@@ -1,0 +1,37 @@
+## .NET 构建产物
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+.vscode/
+.idea/
+*.DotSettings.user
+
+## NuGet
+*.nupkg
+**/packages/*
+artifacts/
+
+## 测试结果
+TestResults/
+*.coverage
+.coverage/
+
+## 基准产物
+BenchmarkDotNet.Artifacts/
+**/.bdn/
+
+## 操作系统
+.DS_Store
+Thumbs.db
+
+## 本地助手与临时工作区（不入库）
+.ai/
+.zcode/
+.serena/
+.cortex/
+.trellis/
+*.tmp.md
+full-release-body.md

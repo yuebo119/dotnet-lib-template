@@ -1,0 +1,31 @@
+# 构建与测试：唯一 required status check（ruleset protect-main 绑定本 job 名）
+name: build-test
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    name: build-test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+
+      - name: 构建
+        run: dotnet build -c Release -warnaserror
+
+      - name: 测试
+        # TUnit 走 Microsoft.Testing.Platform：.NET 10+ 用 dotnet run 直接执行，不再经 VSTest
+        run: dotnet run --project test/__PROJECT__.Tests -c Release --no-build
