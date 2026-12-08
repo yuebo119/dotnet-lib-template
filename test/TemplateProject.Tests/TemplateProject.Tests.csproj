@@ -1,12 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <RootNamespace>__PROJECT__.Tests</RootNamespace>
-    <AssemblyName>__PROJECT__.Tests</AssemblyName>
+    <RootNamespace>TemplateProject.Tests</RootNamespace>
+    <AssemblyName>TemplateProject.Tests</AssemblyName>
     <OutputType>Exe</OutputType>
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\__PROJECT__\__PROJECT__.csproj" />
+    <ProjectReference Include="..\..\src\TemplateProject\TemplateProject.csproj" />
   </ItemGroup>
 
   <ItemGroup>

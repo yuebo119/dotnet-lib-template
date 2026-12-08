@@ -1,5 +1,5 @@
 <Project>
-  <!-- 全项目统一配置。__PROJECT__ 占位符由 new-project.mjs 替换为项目名。 -->
+  <!-- 全项目统一配置。TemplateProject 占位符由 new-project.mjs 替换为项目名。 -->
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <LangVersion>latest</LangVersion>
@@ -22,10 +22,10 @@
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <Version>0.1.0</Version>
-    <PackageProjectUrl>https://github.com/yuebo119/__PROJECT__</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/yuebo119/__PROJECT__.git</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/yuebo119/TemplateProject</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/yuebo119/TemplateProject.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageReleaseNotes>https://github.com/yuebo119/__PROJECT__/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <PackageReleaseNotes>https://github.com/yuebo119/TemplateProject/blob/main/CHANGELOG.md</PackageReleaseNotes>
 
     <!-- SourceLink：包页显示源码链接，F12 可步入 -->
     <PublishRepositoryUrl>true</PublishRepositoryUrl>

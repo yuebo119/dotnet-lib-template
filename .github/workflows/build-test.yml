@@ -28,4 +28,4 @@ jobs:
 
       - name: 测试
         # TUnit 走 Microsoft.Testing.Platform：.NET 10+ 用 dotnet run 直接执行，不再经 VSTest
-        run: dotnet run --project test/__PROJECT__.Tests -c Release --no-build
+        run: dotnet run --project test/TemplateProject.Tests -c Release --no-build

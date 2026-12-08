@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <RootNamespace>__PROJECT__</RootNamespace>
-    <Description>__PROJECT__ 库</Description>
+    <RootNamespace>TemplateProject</RootNamespace>
+    <Description>TemplateProject 库</Description>
     <PackageTags>dotnet;csharp;library</PackageTags>
   </PropertyGroup>
 

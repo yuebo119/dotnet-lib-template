@@ -1,4 +1,4 @@
-namespace __PROJECT__;
+namespace TemplateProject;
 
 /// <summary>模板占位类型：验证构建、测试与打包链路，替换为真实 API 后可删除。</summary>
 public static class Greeter
