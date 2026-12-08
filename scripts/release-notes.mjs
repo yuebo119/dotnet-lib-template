@@ -108,8 +108,21 @@ for (const line of section) {
             console.error(`::error::条目缺短标题（须写成 "- **标题**：细节"）：${truncate(line.trim(), 60)}`);
             fail = 1;
         }
-    } else if ([...b.title].length > 32) {
-        console.error(`::warning::条目标题 ${[...b.title].length} 字，超出 32 字建议值：${b.title}`);
+    } else {
+        if (checkMode) {
+            const titleLen = [...b.title].length;
+            if (titleLen < 2 || titleLen > 32) {
+                console.error(`::error::短标题 ${titleLen} 字，须在 2 到 32 字之间：${b.title}`);
+                fail = 1;
+            }
+            if (!b.hasColon) {
+                console.error(`::error::短标题后缺全角冒号与细节：${truncate(line.trim(), 60)}`);
+                fail = 1;
+            } else if (b.detail.length === 0) {
+                console.error(`::error::冒号后缺细节：${truncate(line.trim(), 60)}`);
+                fail = 1;
+            }
+        }
     }
     if (currentGroup.includes('💔')) breaking.push(b);
     else changes.push(b);
@@ -196,8 +209,10 @@ function parseBullet(line) {
     const m = /^- \*\*(?<title>[^*]{1,64})\*\*(?<rest>.*)$/.exec(line);
     if (m) {
         const title = m.groups.title.trim();
-        const detail = m.groups.rest.replace(/^[：:\s]+/, '').replace('〔内部〕', '').trim();
-        return { title, detail, internal, hasTitle: true };
+        const rest = m.groups.rest;
+        const hasColon = /^[：:]/.test(rest.trimStart());
+        const detail = rest.replace(/^[：:\s]+/, '').replace('〔内部〕', '').trim();
+        return { title, detail, internal, hasTitle: true, hasColon };
     }
     const plain = text.replace('〔内部〕', '').trim();
     const cut = plain.search(/[：，。；]/);
@@ -206,6 +221,7 @@ function parseBullet(line) {
         detail: plain,
         internal,
         hasTitle: false,
+        hasColon: false,
     };
 }
 

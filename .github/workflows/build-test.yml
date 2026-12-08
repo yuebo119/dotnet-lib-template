@@ -19,6 +19,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: 密钥扫描
+        # 公开仓另有 secret scanning + push protection；私有仓这两项需 GHAS 付费，
+        # 由本步骤覆盖（gitleaks v8.30.1，扫工作区）。
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+            | tar -xz -C /usr/local/bin gitleaks
+          gitleaks detect --no-git --source . --redact --no-banner
+
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 11.0.x
@@ -29,3 +37,10 @@ jobs:
       - name: 测试
         # TUnit 走 Microsoft.Testing.Platform：.NET 10+ 用 dotnet run 直接执行，不再经 VSTest
         run: dotnet run --project test/TemplateProject.Tests -c Release --no-build
+
+      - name: 校验变更日志
+        # 与 scripts/release-notes.mjs 同一实现，校验 CHANGELOG 顶部版本段的头条、短标题与体量
+        run: |
+          VERSION=$(grep -m1 -oE '^## (v)?[0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md | sed -E 's/^## v?//')
+          test -n "$VERSION" || { echo "CHANGELOG 缺少版本标题"; exit 1; }
+          node scripts/release-notes.mjs "$VERSION" --check

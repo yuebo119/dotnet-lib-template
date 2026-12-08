@@ -1,0 +1,45 @@
+# AOT 五平台矩阵：库项目每次 push 验证（PROJECT_CONVENTIONS.md §五 AOT 最低支持系统矩阵）
+# 前向兼容方向：在旧系统编译的产物能运行于同版本或更新系统，反向不成立。
+name: aot
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  aot:
+    name: aot
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, rid: linux-x64 }
+          - { os: ubuntu-22.04-arm, rid: linux-arm64 }
+          - { os: windows-2022, rid: win-x64 }
+          - { os: macos-15-intel, rid: osx-x64 }
+          - { os: macos-15, rid: osx-arm64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+
+      - name: 发布 AOT（${{ matrix.rid }}）
+        run: dotnet publish aot/TemplateProject.AotProbe -c Release -r ${{ matrix.rid }}
+
+      - name: 运行产物
+        shell: bash
+        run: |
+          BIN=$(find aot/TemplateProject.AotProbe/bin/Release -type f \
+            \( -name 'TemplateProject.AotProbe' -o -name 'TemplateProject.AotProbe.exe' \) | head -1)
+          test -n "$BIN" || { echo "未找到 AOT 产物"; exit 1; }
+          "$BIN"
