@@ -3,7 +3,8 @@ name: build-test
 
 on:
   push:
-    branches: [main, dev]
+    # dev 走 PR 验证即可，push 只保留 main，避免同 SHA 双跑（PalORM ci.yml 同款去重）
+    branches: [main]
   pull_request:
     branches: [main, dev]
   workflow_dispatch:

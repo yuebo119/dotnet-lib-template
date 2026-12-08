@@ -4,7 +4,8 @@ name: aot
 
 on:
   push:
-    branches: [main, dev]
+    # dev 走 PR 验证即可，push 只保留 main，避免同 SHA 双跑
+    branches: [main]
   pull_request:
     branches: [main, dev]
   workflow_dispatch:
